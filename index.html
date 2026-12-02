@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KOMPAK VOL 1 | Universitas Pattimura</title>
+
+<style>
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f8fc;
+    color: #263449;
+    line-height: 1.7;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 10px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand h3 {
+    color: #0877a9;
+    font-size: 17px;
+}
+
+.brand small {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #34445c;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #08b8d5;
+}
+
+.nav-links .register {
+    background: linear-gradient(90deg,#0877bd,#05c9d1);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 8px;
+}
+
+/* ================= COVER / HERO ================= */
+.hero-home {
+    min-height: 740px;
+    background-image:
+    linear-gradient(
+        rgba(0,35,75,0.78),
+        rgba(0,48,100,0.78)
+    ),
+    url("foto kegiatan kompak 1.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+    radial-gradient(
+        circle at 15% 20%,
+        rgba(91,220,255,0.20),
+        transparent 25%
+    ),
+    radial-gradient(
+        circle at 85% 25%,
+        rgba(23,194,230,0.20),
+        transparent 25%
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 950px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.date {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid white;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.hero-logos img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.logo-divider {
+    height: 65px;
+    width: 1px;
+    background: white;
+}
+
+.hero-home h1 {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 4px 15px #0005;
+}
+
+.hero-home h1 span {
+    color: #ffd15c;
+}
+
+.hero-home h2 {
+    font-size: 22px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+.hero-description {
+    font-size: 15px;
+    margin: 20px auto;
+    max-width: 750px;
+    line-height: 1.8;
+}
+
+.hero-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.hero-info span {
+    padding: 11px 16px;
+    border: 1px solid #ffffff80;
+    border-radius: 8px;
+    background: #ffffff20;
+    font-size: 12px;
+}
+
+.hero-info a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero-info a:hover {
+    color: #ffd15c;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #08d5d5;
+    color: #003052;
+}
+
+.btn-secondary {
+    background: white;
+    color: #17243a;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+/* ================= SECTION UMUM ================= */
+section:not(.hero-home) {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: #092b50;
+    font-size: 30px;
+}
+
+.section-title p {
+    color: #718096;
+}
+
+/* ================= PROFIL ================= */
+.profil-section {
+    background: linear-gradient(135deg, #eaf6ff, #ffffff);
+}
+
+.profil-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.profil-heading h2 {
+    color: #092b50;
+    font-size: 30px;
+}
+
+.profil-heading p {
+    color: #718096;
+}
+
+.profil-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.profil-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: .3s;
+    border-bottom: 5px solid #08b8d5;
+}
+
+.profil-card:hover {
+    transform: translateY(-8px);
+}
+
+.profil-foto {
+    width: 280px;
+    height: 320px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    border: 5px solid #d9f5ff;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+}
+.profil-card h3 {
+    color: #092b50;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.profil-jabatan {
+    color: #0788b9;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.profil-detail {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.profil-label {
+    display: inline-block;
+    background: #e6f8fc;
+    color: #0877a9;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* ================= TENTANG ================= */
+.about {
+    background: white;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-content img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.about-text h3 {
+    color: #092b50;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.about-text p {
+    margin-bottom: 12px;
+}
+
+/* ================= TUJUAN ================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #092b50;
+    margin-bottom: 12px;
+}
+
+/* ================= INFORMASI ================= */
+.information {
+    background: #708090;
+    color: white;
+}
+
+.information .section-title h2 {
+    color: #ffc857;
+}
+
+.information .section-title p {
+    color: #dce8f5;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-box {
+    padding: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info-box h3 {
+    color: #ffc857;
+    margin-bottom: 10px;
+}
+
+.info-box a {
+    color: white;
+}
+
+/* ================= RANGKAIAN ================= */
+.timeline {
+    max-width: 750px;
+    margin: auto;
+}
+
+.timeline-item {
+    background: white;
+    margin-bottom: 20px;
+    padding: 22px;
+    border-left: 5px solid #ffc857;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.timeline-item h3 {
+    color: #092b50;
+}
+
+/* ================= DOKUMENTASI ================= */
+.gallery {
+    background: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* ================= PENYELENGGARA ================= */
+.organizer {
+    text-align: center;
+}
+
+.organizer-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.organizer-box img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.organizer-box h3 {
+    color: #092b50;
+    margin-bottom: 12px;
+}
+
+/* ================= KONTAK KOMPAK ================= */
+
+.kontak {
+    padding: 80px 8%;
+    background: linear-gradient(135deg, #eaf7ff, #ffffff);
+    text-align: center;
+}
+
+.kontak h2 {
+    font-size: 35px;
+    color: #075985;
+    margin-bottom: 15px;
+}
+
+.kontak-deskripsi {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+/* FORMULIR KONTAK */
+
+.form-kontak {
+    max-width: 700px;
+    margin: 0 auto 65px;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    text-align: left;
+}
+
+.form-kontak h3 {
+    text-align: center;
+    font-size: 25px;
+    color: #075985;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #075985;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 5px rgba(2,132,199,0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.btn-kirim {
+    width: 100%;
+    padding: 15px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-kirim:hover {
+    background: #075985;
+    transform: translateY(-3px);
+}
+
+
+
+/* ================= MEDIA SOSIAL ================= */
+
+.media-sosial {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f4f7fb;
+}
+
+.media-sosial h2 {
+    font-size: 30px;
+    color: #142d4e;
+    margin-bottom: 12px;
+}
+
+.media-sosial p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.social-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+/* WARNA LOGO */
+
+.youtube {
+    background: #FF0000;
+}
+
+.tiktok {
+    background: #000000;
+}
+
+.instagram {
+    background: linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+    );
+}
+
+.facebook {
+    background: #1877F2;
+}
+
+
+/* WEBSITE PROGRAM STUDI */
+
+.website {
+    background: #142d4e;
+    color: white;
+}
+
+.website:hover {
+    background: #2463a5;
+    transform: translateY(-8px) scale(1.12);
+}
+
+/* EFEK HOVER */
+
+.social-icon:hover {
+    transform: translateY(-8px) scale(1.12);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .social-container {
+        gap: 15px;
+    }
+
+    .social-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+    .media-sosial h2 {
+        font-size: 24px;
+    }
+}
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .platform-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .kontak {
+        padding: 60px 5%;
+    }
+
+    .kontak h2 {
+        font-size: 28px;
+    }
+
+    .form-kontak {
+        padding: 22px;
+    }
+
+    .platform-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    .sosial-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .kontak {
+        padding: 60px 5%;
+    }
+
+    .kontak h2 {
+        font-size: 28px;
+    }
+
+    .form-kontak {
+        padding: 22px;
+    }
+
+    .sosial-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #061d35;
+    color: white;
+    text-align: center;
+    padding: 30px 8%;
+    font-size: 13px;
+}
+
+footer h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+footer span {
+    color: #ffc857;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .about-content,
+    .cards,
+    .info-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .profil-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero-home {
+        min-height: 700px;
+        padding: 45px 15px;
+    }
+
+    .hero-home h1 {
+        font-size: 43px;
+    }
+
+    .hero-home h2 {
+        font-size: 15px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-logos img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .hero-info {
+        gap: 8px;
+    }
+
+    .hero-info span {
+        font-size: 11px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .about-content,
+    .cards,
+    .info-grid,
+    .gallery-grid,
+    .profil-container {
+        grid-template-columns: 1fr;
+    }
+
+    section:not(.hero-home) {
+        padding: 55px 6%;
+    }
+
+    .section-title h2,
+    .profil-heading h2 {
+        font-size: 25px;
+    }
+
+    .brand h3 {
+        font-size: 14px;
+    }
+
+    .brand small {
+        font-size: 9px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="brand">
+        <img src="logo-unpatti.png"
+             alt="Logo Universitas Pattimura">
+
+        <div>
+            <h3>KOMPAK VOL 1</h3>
+            <small>Kompetisi Matematika Pelajar Kepulauan</small>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="#beranda">Home</a>
+        <a href="#profil">Profil</a>
+        <a href="#about">About</a>
+        <a href="#tujuan">Tujuan</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#rangkaian">Rangkaian</a>
+        <a href="#dokumentasi">Galeri</a>
+        <a href="#informasi" class="register">
+        <a href="#kontak">Kontak</a>
+            Lihat Kegiatan
+        </a>
+    </nav>
+
+</header>
+
+<!-- ================= HALAMAN DEPAN ================= -->
+
+<section class="hero-home" id="beranda">
+
+    <div class="hero-content">
+
+        <div class="date">
+            ✦ JUMAT, 20 NOVEMBER 2026 ✦
+        </div>
+
+        <div class="hero-logos">
+
+            <img src="logo-unpatti.png"
+                 alt="Logo Universitas Pattimura">
+
+            <div class="logo-divider"></div>
+
+            <img src="Sigma Matematik Menggemaskan Beraksi.png"
+                 alt="Maskot Sigma KOMPAK">
+
+        </div>
+
+        <h1>
+            KOMPAK <span>VOL 1</span>
+        </h1>
+
+        <h2>
+            KOMPETISI MATEMATIKA PELAJAR KEPULAUAN
+        </h2>
+
+        <p class="hero-description">
+            Wadah bagi pelajar tingkat Sekolah Menengah
+            Pertama (SMP) untuk mengembangkan potensi,
+            mengasah kemampuan berpikir kritis, dan
+            menumbuhkan semangat berprestasi melalui
+            matematika di wilayah kepulauan.
+        </p>
+
+        <div class="hero-info">
+
+            <span>
+                <a href="https://maps.app.goo.gl/CrK6eCY9T18otQMc9">
+                    📍 Kabupaten Maluku Barat Daya
+                </a>
+            </span>
+
+            <span>📅 20 November 2026</span>
+            <span>🎓 Tingkat SMP</span>
+
+        </div>
+
+        <div class="hero-buttons">
+
+            <a href="#about" class="btn btn-primary">
+                JELAJAHI KEGIATAN ›
+            </a>
+
+            <a href="#informasi" class="btn btn-secondary">
+                INFORMASI KEGIATAN ›
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PROFIL NARASUMBER DAN PEMBUAT WEBSITE ================= -->
+
+<section class="profil-section" id="profil">
+
+    <div class="profil-heading">
+
+        <h2>Profil Narasumber & Pembuat Website</h2>
+
+        <p>
+            Mengenal pihak yang berperan dalam kegiatan dan
+            pembuatan website KOMPAK Vol 1
+        </p>
+
+    </div>
+
+    <div class="profil-container">
+
+        <!-- PROFIL NARASUMBER -->
+
+        <div class="profil-card">
+
+            <img src="John-N.-Lekitoo-S.Pd_.-M.Pd_.png"
+                 alt="Foto Narasumber"
+                 class="profil-foto">
+
+          
+            <h3>John N. Lekitoo, S.Pd.,M.Pd</h3>
+
+            <p class="profil-jabatan">
+                Narasumber
+            </p>
+
+            <p class="profil-detail">
+                Ketua Panitia Pelaksana kegiatan KOMPAK Vol 1
+                yang memberikan informasi mengenai latar
+                belakang, tujuan, serta pelaksanaan kegiatan.
+            </p>
+
+            <p class="profil-detail">
+                Dosen Program Studi Pendidikan Matematika
+                PSDKU Universitas Pattimura
+            </p>
+
+        </div>
+
+        <!-- PROFIL PEMBUAT WEBSITE -->
+
+        <div class="profil-card">
+
+            <img src="Foto Saya.png"
+                 alt="Foto Sindi Laitera"
+                 class="profil-foto">
+
+            <h3>Sindi Laitera</h3>
+
+            <p class="profil-detail">
+                Mahasiswa Program Studi Pendidikan Matematika,
+                Universitas Pattimura, PSDKU Kabupaten
+                Maluku Barat Daya.
+            </p>
+
+            <p class="profil-detail">
+                Pembuat website informasi dan dokumentasi
+                kegiatan KOMPAK Vol 1.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TENTANG KOMPAK ================= -->
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>Tentang KOMPAK</h2>
+        <p>Mengenal lebih dekat kegiatan KOMPAK Vol 1</p>
+    </div>
+
+    <div class="about-content">
+
+        <div>
+            <img src="foto kegiatan kompak 1.jpeg"
+                 alt="Dokumentasi kegiatan KOMPAK">
+        </div>
+
+        <div class="about-text">
+
+            <h3>Apa Itu KOMPAK?</h3>
+
+            <p>
+                KOMPAK merupakan singkatan dari Kompetisi
+                Matematika Pelajar Kepulauan Vol 1, yaitu
+                kegiatan kompetisi matematika tingkat
+                Sekolah Menengah Pertama (SMP).
+            </p>
+
+            <p>
+                Kegiatan ini diselenggarakan oleh Program
+                Studi Pendidikan Matematika PSDKU Universitas
+                Pattimura, Kabupaten Maluku Barat Daya.
+            </p>
+
+            <p>
+                KOMPAK menjadi wadah bagi pelajar untuk
+                mengembangkan kemampuan berpikir logis,
+                kritis, kreatif, serta meningkatkan
+                kecintaan terhadap matematika.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TUJUAN KEGIATAN ================= -->
+
+<section id="tujuan">
+
+    <div class="section-title">
+        <h2>Tujuan Kegiatan</h2>
+        <p>Membangun semangat belajar dan prestasi pelajar</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Meningkatkan Minat</h3>
+            <p>
+                Meningkatkan minat dan semangat siswa
+                dalam mempelajari matematika.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Mengembangkan Potensi</h3>
+            <p>
+                Mengembangkan kemampuan berpikir logis,
+                kritis, kreatif, dan analitis.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏆</div>
+            <h3>Mencetak Prestasi</h3>
+            <p>
+                Mempersiapkan generasi muda yang
+                berprestasi hingga tingkat nasional.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= INFORMASI KEGIATAN ================= -->
+
+<section class="information" id="informasi">
+
+    <div class="section-title">
+        <h2>Informasi Kegiatan</h2>
+        <p>Informasi pelaksanaan KOMPAK Vol 1</p>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-box">
+            <h3>📅 Tanggal</h3>
+            <p>Jumat, 20 November 2026</p>
+        </div>
+
+        <div class="info-box">
+            <h3>🎓 Peserta</h3>
+            <p>Siswa Sekolah Menengah Pertama (SMP).<br>dengan jumlah peserta yaitu 53 siswa, yang terdiri dari beberapa sekolah yang berada di Kab.Maluku Barat Daya, atara lain yaitu:</br><br>SMP Negeri Tiakur</br><br>SMP Negeri 2 Tiakut</br><br>SMP PGRI Klis</br><br>SMP Negeri Weet</br><br>SMP Negeri Poliuw</br><br>SMP Negeri 1 Rotnama</br></p>
+        </div>
+
+        <div class="info-box">
+            <h3>🏫 Penyelenggara</h3>
+            <p>Program Studi Pendidikan Matematika</p>
+            <a href="https://maps.app.goo.gl/CrK6eCY9T18otQMc9">
+                Lihat Lokasi
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= RANGKAIAN KEGIATAN ================= -->
+
+<section id="rangkaian">
+
+    <div class="section-title">
+        <h2>Rangkaian Kegiatan</h2>
+        <p>Tahapan pelaksanaan kegiatan KOMPAK</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>01. Pembukaan</h3>
+            <p>
+                Pembukaan kegiatan dan sambutan dari
+                Pihak Penyelenggara dan Kepala Dinas Pendidikan, Kab.Maluku Barat Daya.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>02. Pelaksanaan Kompetisi</h3>
+            <p>
+                Peserta mengikuti kompetisi matematika
+                sesuai dengan ketentuan panitia.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>03. Penilaian</h3>
+            <p>
+                Proses pemeriksaan dan penilaian
+                hasil kompetisi peserta.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>04. Pengumuman dan Penutupan</h3>
+            <p>
+                Pengumuman hasil kompetisi, pemberian
+                penghargaan, dan penutupan kegiatan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= DOKUMENTASI ================= -->
+
+<section class="gallery" id="dokumentasi">
+
+    <div class="section-title">
+        <h2>Dokumentasi Kegiatan</h2>
+        <p>Momen dan cerita kegiatan KOMPAK Vol 1</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="foto kegiatan kompak 1.jpeg"
+             alt="Dokumentasi kegiatan 1">
+
+        <img src="dokumentasi-kegiatan-5.jpeg"
+             alt="Dokumentasi kegiatan 2">
+
+        <img src="dokumentasi-kegiatan-6.jpeg"
+             alt="Dokumentasi kegiatan 3">
+
+        <img src="dokumentasi-kegiatan-3.jpeg"
+             alt="Dokumentasi kegiatan 4">
+
+        <img src="dokumentasi-kegiatan-4.jpeg"
+             alt="Dokumentasi kegiatan 5">
+
+        <img src="dokumentasi-kegiatan-2.jpeg"
+             alt="Dokumentasi kegiatan 6">
+
+    </div>
+
+</section>
+
+<!-- ================= PENYELENGGARA ================= -->
+
+<section class="organizer" id="penyelenggara">
+
+    <div class="section-title">
+        <h2>Penyelenggara Kegiatan</h2>
+        <p>Pelaksana kegiatan KOMPAK Vol 1</p>
+    </div>
+
+    <div class="organizer-box">
+
+        <img src="logo-unpatti.png"
+             alt="Logo Universitas Pattimura">
+
+        <h3>Program Studi Pendidikan Matematika</h3>
+
+        <p>PSDKU Universitas Pattimura</p>
+
+        <p>Kabupaten Maluku Barat Daya</p>
+
+        <br>
+
+        <p>
+            KOMPAK VOL 1 – Kompetisi Matematika
+            Pelajar Kepulauan.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= KONTAK KOMPAK ================= -->
+<section id="kontak" class="kontak">
+    <div class="container">
+
+        <h2>Hubungi Kami</h2>
+
+        <p class="kontak-deskripsi">
+            Silakan hubungi kami apabila ingin mengetahui informasi
+            lebih lanjut mengenai Kompetisi Matematika Pelajar
+            Kepulauan (KOMPAK) VOL Selanjutnya.
+        </p>
+
+        <!-- FORMULIR KONTAK -->
+        <div class="form-kontak">
+
+            <h3>Kirim Pesan</h3>
+
+            <form action="https://formsubmit.co/emailpanitia@example.com"
+                  method="POST">
+
+                <input type="hidden" name="_subject"
+                       value="Pesan Website KOMPAK VOL 1">
+
+                <input type="hidden" name="_template"
+                       value="table">
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text"
+                           id="nama"
+                           name="Nama"
+                           placeholder="Masukkan nama lengkap"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email"
+                           id="email"
+                           name="Email"
+                           placeholder="Masukkan alamat email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subjek">Subjek</label>
+                    <input type="text"
+                           id="subjek"
+                           name="Subjek"
+                           placeholder="Masukkan subjek pesan"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan"
+                              name="Pesan"
+                              rows="6"
+                              placeholder="Tuliskan pesan Anda di sini..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn-kirim">
+                    Kirim Pesan ✉
+                </button>
+
+            </form>
+        </div>
+
+        
+<!-- BAGIAN MEDIA SOSIAL -->
+<section class="media-sosial" id="media-sosial">
+
+    <h2>Ikuti Media Sosial Kami</h2>
+
+    <p>
+        Ikuti berbagai informasi dan dokumentasi
+        kegiatan KOMPAK VOL 1 melalui media sosial kami.
+    </p>
+
+    <div class="social-container">
+
+        <!-- YOUTUBE -->
+        <a href="https://youtube.com/@pendmatematikapsdkumbd"
+           target="_blank" class="social-icon youtube"
+           title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a>
+
+        <!-- TIKTOK -->
+        <a href="https://www.tiktok.com/@pendidikanmatematikambd"
+           target="_blank" class="social-icon tiktok"
+           title="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a href="https://www.instagram.com/pendmatekpsdkumbd?gwpx=dmlqZWV0aDl6YnA3"
+           target="_blank" class="social-icon instagram"
+           title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <!-- FACEBOOK -->
+        <a href="https://www.facebook.com/profile.php?id=61560958020434"
+           target="_blank" class="social-icon facebook"
+           title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+       
+<!-- WEBSITE PROGRAM STUDI -->
+<a href="https://matek-mbd.psdku.unpatti.ac.id/"
+   target="_blank"
+   class="social-icon website"
+   title="Website Pendidikan Matematika">
+
+    <i class="fa-solid fa-globe"></i>
+
+</a>
+
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>KOMPAK <span>VOL 1</span></h3>
+
+    <p>Kompetisi Matematika Pelajar Kepulauan</p>
+
+    <p>
+        Program Studi Pendidikan Matematika
+        PSDKU Universitas Pattimura
+    </p>
+
+    <br>
+
+    <p>© 2026 KOMPAK Vol 1. All Rights Reserved.</p>
+
+    <p>Website dibuat oleh Sindi Laitera</p>
+
+</footer>
+
+</body>
+</html>
